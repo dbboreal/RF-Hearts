@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RWI Assessment · Rainbow Fish</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3bbfbf;
+    --purple: #7c5cbf;
+    --coral: #f07070;
+    --gold: #f5c842;
+    --mint: #e8f9f9;
+    --lavender: #f0ebff;
+    --pass: #4caf7d;
+    --try: #f07070;
+    --neutral: #e0e0e0;
+    --text: #2d2d3a;
+    --light: #f9f9fc;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: var(–light);
+color: var(–text);
+min-height: 100vh;
+}
+
+/* –– HEADER –– */
+header {
+background: linear-gradient(135deg, var(–purple) 0%, var(–teal) 100%);
+color: white;
+padding: 18px 24px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+header h1 {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.5rem;
+letter-spacing: 0.5px;
+}
+
+header p { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+.progress-pill {
+background: rgba(255,255,255,0.25);
+border-radius: 20px;
+padding: 6px 14px;
+font-size: 0.8rem;
+font-weight: 700;
+white-space: nowrap;
+}
+
+/* –– STUDENT BAR –– */
+.student-bar {
+background: white;
+border-bottom: 2px solid #ebebf5;
+padding: 12px 20px;
+display: flex;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.student-bar label { font-weight: 700; font-size: 0.85rem; color: var(–purple); }
+
+.student-bar input {
+border: 2px solid #d8d0f0;
+border-radius: 10px;
+padding: 6px 12px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.9rem;
+font-weight: 600;
+outline: none;
+width: 180px;
+transition: border 0.2s;
+}
+
+.student-bar input:focus { border-color: var(–teal); }
+
+.date-chip {
+margin-left: auto;
+font-size: 0.78rem;
+color: #888;
+font-weight: 600;
+}
+
+/* –– TABS –– */
+.tabs {
+display: flex;
+background: white;
+border-bottom: 2px solid #ebebf5;
+padding: 0 16px;
+gap: 4px;
+overflow-x: auto;
+}
+
+.tab-btn {
+padding: 10px 16px;
+border: none;
+background: none;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.82rem;
+font-weight: 700;
+color: #999;
+cursor: pointer;
+border-bottom: 3px solid transparent;
+white-space: nowrap;
+transition: all 0.2s;
+}
+
+.tab-btn.active {
+color: var(–purple);
+border-bottom-color: var(–purple);
+}
+
+.tab-btn:hover:not(.active) { color: var(–teal); }
+
+/* –– SECTION –– */
+.section {
+display: none;
+padding: 16px;
+animation: fadeIn 0.2s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.section-title {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1rem;
+color: var(–purple);
+margin-bottom: 4px;
+}
+
+.section-desc {
+font-size: 0.75rem;
+color: #888;
+margin-bottom: 14px;
+}
+
+/* –– SOUND GRID –– */
+.sound-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+gap: 8px;
+margin-bottom: 18px;
+}
+
+.sound-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+background: white;
+border: 2.5px solid var(–neutral);
+border-radius: 14px;
+padding: 10px 6px 8px;
+cursor: pointer;
+transition: all 0.18s;
+user-select: none;
+min-height: 68px;
+position: relative;
+}
+
+.sound-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+.sound-card.pass {
+background: #e9f9f0;
+border-color: var(–pass);
+}
+
+.sound-card.nudge {
+background: #fff9e0;
+border-color: var(–gold);
+}
+
+.sound-card.try {
+background: #ffeaea;
+border-color: var(–try);
+}
+
+.sound-letter {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.5rem;
+line-height: 1;
+color: var(–text);
+}
+
+.sound-card.pass .sound-letter { color: var(–pass); }
+.sound-card.nudge .sound-letter { color: #c8960a; }
+.sound-card.try .sound-letter { color: var(–try); }
+
+.sound-phoneme {
+font-size: 0.6rem;
+color: #aaa;
+margin-top: 3px;
+font-weight: 600;
+text-align: center;
+}
+
+.sound-card.pass .sound-phoneme { color: #6abf8a; }
+.sound-card.nudge .sound-phoneme { color: #c8960a; }
+.sound-card.try .sound-phoneme { color: #e08080; }
+
+.sound-status {
+position: absolute;
+top: 4px;
+right: 5px;
+font-size: 0.65rem;
+}
+
+/* –– WORD LIST –– */
+.word-list {
+display: flex;
+flex-direction: column;
+gap: 7px;
+margin-bottom: 18px;
+}
+
+.word-row {
+display: flex;
+align-items: center;
+background: white;
+border: 2px solid var(–neutral);
+border-radius: 12px;
+padding: 10px 14px;
+gap: 12px;
+cursor: pointer;
+transition: all 0.18s;
+}
+
+.word-row:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+
+.word-row.pass  { background: #e9f9f0; border-color: var(–pass); }
+.word-row.nudge { background: #fff9e0; border-color: var(–gold); }
+.word-row.try   { background: #ffeaea; border-color: var(–try); }
+
+.word-text {
+font-family: ‘Fredoka One’, cursive;
+font-size: 1.25rem;
+flex: 1;
+color: var(–text);
+}
+
+.word-row.pass  .word-text { color: var(–pass); }
+.word-row.nudge .word-text { color: #c8960a; }
+.word-row.try   .word-text { color: var(–try); }
+
+.word-hint { font-size: 0.72rem; color: #bbb; font-weight: 600; }
+
+.toggle-btns {
+display: flex;
+gap: 6px;
+margin-left: auto;
+}
+
+.tog {
+width: 30px;
+height: 30px;
+border-radius: 8px;
+border: 2px solid var(–neutral);
+background: white;
+font-size: 0.9rem;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.15s;
+}
+
+.tog.pass-btn.active  { background: var(–pass); border-color: var(–pass); }
+.tog.nudge-btn.active { background: var(–gold); border-color: var(–gold); }
+.tog.try-btn.active   { background: var(–try);  border-color: var(–try); }
+
+/* –– NOTES –– */
+.notes-area {
+background: white;
+border: 2px solid #d8d0f0;
+border-radius: 14px;
+padding: 12px;
+width: 100%;
+min-height: 90px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.88rem;
+resize: vertical;
+outline: none;
+transition: border 0.2s;
+}
+
+.notes-area:focus { border-color: var(–teal); }
+
+.notes-label {
+font-size: 0.78rem;
+font-weight: 700;
+color: var(–purple);
+margin-bottom: 6px;
+}
+
+/* –– SUMMARY –– */
+.summary-card {
+background: white;
+border-radius: 16px;
+padding: 16px;
+margin-bottom: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.summary-card h3 {
+font-family: ‘Fredoka One’, cursive;
+color: var(–purple);
+font-size: 0.95rem;
+margin-bottom: 10px;
+}
+
+.stat-row {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 8px;
+}
+
+.stat-chip {
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 0.78rem;
+font-weight: 700;
+}
+
+.stat-chip.pass  { background: #e9f9f0; color: var(–pass); }
+.stat-chip.nudge { background: #fff9e0; color: #c8960a; }
+.stat-chip.try   { background: #ffeaea; color: var(–try); }
+.stat-chip.pct   { background: var(–lavender); color: var(–purple); }
+
+.item-tag {
+display: inline-block;
+background: #ffeaea;
+color: var(–try);
+border-radius: 8px;
+padding: 2px 9px;
+font-size: 0.75rem;
+font-weight: 700;
+margin: 2px;
+font-family: ‘Fredoka One’, cursive;
+}
+
+.item-tag.nudge {
+background: #fff3c0;
+color: #c8960a;
+}
+
+.tag-label {
+font-size: 0.72rem;
+color: #aaa;
+font-weight: 700;
+margin-bottom: 4px;
+margin-top: 6px;
+}
+
+.print-btn {
+width: 100%;
+padding: 12px;
+background: linear-gradient(135deg, var(–purple), var(–teal));
+color: white;
+border: none;
+border-radius: 14px;
+font-family: ‘Fredoka One’, cursive;
+font-size: 1rem;
+cursor: pointer;
+margin-top: 6px;
+transition: opacity 0.2s;
+}
+
+.print-btn:hover { opacity: 0.88; }
+
+.reset-btn {
+width: 100%;
+padding: 10px;
+background: white;
+color: var(–coral);
+border: 2px solid var(–coral);
+border-radius: 14px;
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.95rem;
+cursor: pointer;
+margin-top: 8px;
+transition: all 0.2s;
+}
+
+.reset-btn:hover { background: #fff0f0; }
+
+/* –– LEGEND –– */
+.legend {
+display: flex;
+gap: 14px;
+margin-bottom: 10px;
+font-size: 0.72rem;
+font-weight: 700;
+color: #888;
+}
+
+.legend span { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* –– COMPACT SUMMARY –– */
+.sum-header {
+display: flex;
+align-items: baseline;
+gap: 10px;
+margin-bottom: 12px;
+border-bottom: 2px solid #ebebf5;
+padding-bottom: 8px;
+}
+.sum-name { font-family: ‘Fredoka One’, cursive; font-size: 1.1rem; color: var(–purple); }
+.sum-date { font-size: 0.75rem; color: #aaa; font-weight: 600; }
+
+.sum-section { margin-bottom: 14px; }
+
+.sum-section-title {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.85rem;
+color: var(–purple);
+margin-bottom: 7px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.sum-counts { display: flex; gap: 5px; margin-left: auto; }
+.sc {
+font-size: 0.7rem;
+font-weight: 800;
+font-family: ‘Nunito’, sans-serif;
+padding: 2px 6px;
+border-radius: 10px;
+}
+.sc.pass  { background: #e9f9f0; color: var(–pass); }
+.sc.nudge { background: #fff9e0; color: #c8960a; }
+.sc.try   { background: #ffeaea; color: var(–try); }
+
+/* Sounds: tight inline grid */
+.sum-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+}
+
+.sum-item {
+display: flex;
+align-items: center;
+gap: 2px;
+background: #f5f5f8;
+border: 1.5px solid #e0e0e8;
+border-radius: 7px;
+padding: 3px 6px;
+font-size: 0.78rem;
+}
+.sum-item.pass  { background: #e9f9f0; border-color: var(–pass); }
+.sum-item.nudge { background: #fff9e0; border-color: var(–gold); }
+.sum-item.try   { background: #ffeaea; border-color: var(–try); }
+.sum-item.none  { opacity: 0.45; }
+
+.sum-letter {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.85rem;
+color: var(–text);
+}
+.sum-item.pass  .sum-letter { color: var(–pass); }
+.sum-item.nudge .sum-letter { color: #c8960a; }
+.sum-item.try   .sum-letter { color: var(–try); }
+
+.sum-dot { font-size: 0.6rem; line-height: 1; }
+.sum-dot.none { color: #ccc; font-size: 0.5rem; }
+
+/* Words: slightly wider chips */
+.sum-wordgrid {
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+}
+
+.sum-word-item {
+display: flex;
+align-items: center;
+gap: 2px;
+background: #f5f5f8;
+border: 1.5px solid #e0e0e8;
+border-radius: 7px;
+padding: 3px 7px;
+}
+.sum-word-item.pass  { background: #e9f9f0; border-color: var(–pass); }
+.sum-word-item.nudge { background: #fff9e0; border-color: var(–gold); }
+.sum-word-item.try   { background: #ffeaea; border-color: var(–try); }
+.sum-word-item.none  { opacity: 0.45; }
+
+.sum-wletter {
+font-family: ‘Fredoka One’, cursive;
+font-size: 0.82rem;
+color: var(–text);
+}
+.sum-word-item.pass  .sum-wletter { color: var(–pass); }
+.sum-word-item.nudge .sum-wletter { color: #c8960a; }
+.sum-word-item.try   .sum-wletter { color: var(–try); }
+
+.sum-notes {
+margin-top: 6px;
+font-size: 0.73rem;
+color: #666;
+background: #f9f9fc;
+border-left: 3px solid #d8d0f0;
+padding: 5px 8px;
+border-radius: 0 6px 6px 0;
+line-height: 1.4;
+}
+
+/* –– PRINT –– */
+@media print {
+header, .tabs, .student-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-btn, .reset-btn { display: none; }
+.section { display: block !important; page-break-inside: avoid; }
+.tabs { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🐟 RWI Assessment</h1>
+    <p>Rainbow Fish · Concord Kids</p>
+  </div>
+  <div class="progress-pill" id="headerProgress">0 / 0 done</div>
+</header>
+
+<div class="student-bar">
+  <label>👤 Student:</label>
+  <input type="text" id="studentName" placeholder="Type name..." />
+  <div class="date-chip" id="todayDate"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('set1')">Set 1 Sounds</button>
+  <button class="tab-btn" onclick="switchTab('words')">Green Words</button>
+  <button class="tab-btn" onclick="switchTab('summary')">Summary ★</button>
+</div>
+
+<!-- SET 1 -->
+
+<div class="section active" id="tab-set1">
+  <div class="section-title">Set 1 Sounds</div>
+  <div class="section-desc">Tap once: ✅ secure · twice: 💛 got it with a nudge · three times: ❌ needs practice · tap again to clear</div>
+  <div class="legend">
+    <span><div class="legend-dot" style="background:var(--pass)"></div> Secure</span>
+    <span><div class="legend-dot" style="background:var(--gold)"></div> With nudge</span>
+    <span><div class="legend-dot" style="background:var(--try)"></div> Needs practice</span>
+    <span><div class="legend-dot" style="background:#e0e0e0"></div> Not assessed</span>
+  </div>
+  <div class="sound-grid" id="grid-set1"></div>
+  <div class="notes-label">📝 Notes</div>
+  <textarea class="notes-area" id="notes-set1" placeholder="e.g. Confused m/n, strong on s, t, p…"></textarea>
+</div>
+
+<!-- GREEN WORDS -->
+
+<div class="section" id="tab-words">
+  <div class="section-title">Green Words</div>
+  <div class="section-desc">Decodable words — tap ✅ secure · 💛 with a nudge · ❌ needs practice</div>
+  <div class="word-list" id="list-words"></div>
+  <div class="notes-label">📝 Notes</div>
+  <textarea class="notes-area" id="notes-words" placeholder="e.g. Reads CVC well, struggles with blends…"></textarea>
+</div>
+
+<!-- SUMMARY -->
+
+<div class="section" id="tab-summary">
+  <div class="section-title">Session Summary</div>
+  <div class="section-desc">Overview of this assessment</div>
+  <div id="summaryContent"></div>
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button class="reset-btn" onclick="resetAll()">↺ Reset for Next Student</button>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const SET1 = [
+  {l:'m', p:'/m/'}, {l:'a', p:'/a/'}, {l:'s', p:'/s/'}, {l:'d', p:'/d/'},
+  {l:'t', p:'/t/'}, {l:'i', p:'/i/'}, {l:'n', p:'/n/'}, {l:'p', p:'/p/'},
+  {l:'g', p:'/g/'}, {l:'o', p:'/o/'}, {l:'c', p:'/k/'}, {l:'k', p:'/k/'},
+  {l:'u', p:'/u/'}, {l:'b', p:'/b/'}, {l:'f', p:'/f/'}, {l:'e', p:'/e/'},
+  {l:'l', p:'/l/'}, {l:'h', p:'/h/'}, {l:'sh', p:'/sh/'}, {l:'r', p:'/r/'},
+  {l:'j', p:'/j/'}, {l:'v', p:'/v/'}, {l:'y', p:'/y/'}, {l:'w', p:'/w/'},
+  {l:'th', p:'/th/'}, {l:'z', p:'/z/'}, {l:'ch', p:'/ch/'}, {l:'qu', p:'/kw/'},
+  {l:'x', p:'/ks/'}, {l:'ng', p:'/ng/'}, {l:'nk', p:'/nk/'},
+];
+
+const GREEN_WORDS = [
+  // 1:1
+  {w:'mad', h:'1:1'}, {w:'sad', h:'1:1'}, {w:'dad', h:'1:1'}, {w:'mat', h:'1:1'},
+  {w:'sat', h:'1:1'}, {w:'Sam', h:'1:1'}, {w:'at',  h:'1:1'},
+  // 1:2a
+  {w:'in',  h:'1:2a'}, {w:'on',  h:'1:2a'}, {w:'it',  h:'1:2a'}, {w:'an',  h:'1:2a'},
+  {w:'and', h:'1:2a'}, {w:'pin', h:'1:2a'}, {w:'got', h:'1:2a'}, {w:'pig', h:'1:2a'},
+  {w:'dog', h:'1:2a'},
+  // 1:2b
+  {w:'sit', h:'1:2b'}, {w:'tip', h:'1:2b'}, {w:'pan', h:'1:2b'}, {w:'gap', h:'1:2b'},
+  {w:'dig', h:'1:2b'}, {w:'top', h:'1:2b'}, {w:'tap', h:'1:2b'}, {w:'map', h:'1:2b'},
+  {w:'pot', h:'1:2b'},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+const state = {
+  set1: {}, words: {}
+};
+
+// ── DATE ─────────────────────────────────────────────────────────────────────
+document.getElementById('todayDate').textContent =
+  new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+
+// ── RENDER GRIDS ─────────────────────────────────────────────────────────────
+function renderSoundGrid(containerId, data, stateKey) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = '';
+  data.forEach((item, i) => {
+    const key = `${item.l}-${i}`;
+    const s = state[stateKey][key] || 'none';
+    const card = document.createElement('div');
+    card.className = `sound-card ${s === 'pass' ? 'pass' : s === 'nudge' ? 'nudge' : s === 'try' ? 'try' : ''}`;
+    card.innerHTML = `
+      <span class="sound-status">${s==='pass'?'✅':s==='nudge'?'💛':s==='try'?'❌':''}</span>
+      <span class="sound-letter">${item.l}</span>
+      <span class="sound-phoneme">${item.p}</span>
+    `;
+    card.addEventListener('click', () => {
+      const cur = state[stateKey][key] || 'none';
+      state[stateKey][key] = cur === 'none' ? 'pass' : cur === 'pass' ? 'nudge' : cur === 'nudge' ? 'try' : 'none';
+      renderSoundGrid(containerId, data, stateKey);
+      updateProgress();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function renderWordList(containerId, data, stateKey) {
+  const list = document.getElementById(containerId);
+  list.innerHTML = '';
+  let lastGroup = null;
+  data.forEach((item, i) => {
+    // Insert group divider
+    if (item.h !== lastGroup) {
+      lastGroup = item.h;
+      const div = document.createElement('div');
+      div.style.cssText = 'font-family:"Fredoka One",cursive;font-size:0.75rem;color:var(--purple);margin:10px 0 4px;opacity:0.7;';
+      div.textContent = item.h === '1:1' ? '📗 Set 1:1' : item.h === '1:2a' ? '📗 Set 1:2a' : '📗 Set 1:2b';
+      list.appendChild(div);
+    }
+    const key = `${item.w}-${i}`;
+    const s = state[stateKey][key] || 'none';
+    const row = document.createElement('div');
+    row.className = `word-row ${s}`;
+    row.innerHTML = `
+      <span class="word-text">${item.w}</span>
+      <span class="word-hint">${item.h}</span>
+      <div class="toggle-btns">
+        <button class="tog pass-btn ${s==='pass'?'active':''}" title="Secure" data-val="pass">✅</button>
+        <button class="tog nudge-btn ${s==='nudge'?'active':''}" title="Got it with a nudge" data-val="nudge">💛</button>
+        <button class="tog try-btn ${s==='try'?'active':''}" title="Needs practice" data-val="try">❌</button>
+      </div>
+    `;
+    row.querySelectorAll('.tog').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const val = btn.dataset.val;
+        state[stateKey][key] = (s === val) ? 'none' : val;
+        renderWordList(containerId, data, stateKey);
+        updateProgress();
+      });
+    });
+    list.appendChild(row);
+  });
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'summary') renderSummary();
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────────────────
+function updateProgress() {
+  const all = [
+    ...Object.values(state.set1),
+    ...Object.values(state.words),
+  ].filter(v => v !== 'none');
+  const total = SET1.length + GREEN_WORDS.length;
+  document.getElementById('headerProgress').textContent = `${all.length} / ${total} done`;
+}
+
+// ── SUMMARY ───────────────────────────────────────────────────────────────────
+function renderSummary() {
+  const name = document.getElementById('studentName').value || 'Student';
+  const date = document.getElementById('todayDate').textContent;
+
+  // Build per-item result for set1
+  const soundRows = SET1.map((item, i) => {
+    const key = `${item.l}-${i}`;
+    return { label: item.l, s: state.set1[key] || 'none' };
+  });
+
+  // Build per-item result for green words
+  const wordRows = GREEN_WORDS.map((item, i) => {
+    const key = `${item.w}-${i}`;
+    return { label: item.w, group: item.h, s: state.words[key] || 'none' };
+  });
+
+  function dot(s) {
+    if (s === 'pass')  return `<span class="sum-dot pass">✅</span>`;
+    if (s === 'nudge') return `<span class="sum-dot nudge">💛</span>`;
+    if (s === 'try')   return `<span class="sum-dot try">❌</span>`;
+    return `<span class="sum-dot none">·</span>`;
+  }
+
+  function countOf(rows, val) { return rows.filter(r => r.s === val).length; }
+
+  const s1pass  = countOf(soundRows, 'pass');
+  const s1nudge = countOf(soundRows, 'nudge');
+  const s1try   = countOf(soundRows, 'try');
+  const wpass   = countOf(wordRows,  'pass');
+  const wnudge  = countOf(wordRows,  'nudge');
+  const wtry    = countOf(wordRows,  'try');
+
+  const notes1 = document.getElementById('notes-set1')?.value || '';
+  const notesW = document.getElementById('notes-words')?.value || '';
+
+  document.getElementById('summaryContent').innerHTML = `
+    <div class="sum-header">
+      <span class="sum-name">${name}</span>
+      <span class="sum-date">${date}</span>
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-section-title">
+        Set 1 Sounds
+        <span class="sum-counts">
+          <span class="sc pass">✅${s1pass}</span>
+          <span class="sc nudge">💛${s1nudge}</span>
+          <span class="sc try">❌${s1try}</span>
+        </span>
+      </div>
+      <div class="sum-grid">
+        ${soundRows.map(r => `
+          <div class="sum-item ${r.s}">
+            <span class="sum-letter">${r.label}</span>
+            ${dot(r.s)}
+          </div>
+        `).join('')}
+      </div>
+      ${notes1 ? `<div class="sum-notes">${notes1}</div>` : ''}
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-section-title">
+        Green Words
+        <span class="sum-counts">
+          <span class="sc pass">✅${wpass}</span>
+          <span class="sc nudge">💛${wnudge}</span>
+          <span class="sc try">❌${wtry}</span>
+        </span>
+      </div>
+      ${['1:1','1:2a','1:2b'].map(group => {
+        const groupRows = wordRows.filter(r => r.group === group);
+        if (!groupRows.length) return '';
+        return `
+          <div style="font-size:0.68rem;font-weight:800;color:var(--purple);opacity:0.6;margin:6px 0 3px;font-family:'Nunito',sans-serif;">📗 Set ${group}</div>
+          <div class="sum-wordgrid">
+            ${groupRows.map(r => `
+              <div class="sum-word-item ${r.s}">
+                <span class="sum-wletter">${r.label}</span>
+                ${dot(r.s)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('')}
+      ${notesW ? `<div class="sum-notes">${notesW}</div>` : ''}
+    </div>
+  `;
+}
+
+// ── RESET ────────────────────────────────────────────────────────────────────
+function resetAll() {
+  if (!confirm('Reset all data for next student?')) return;
+  Object.keys(state).forEach(k => state[k] = {});
+  document.getElementById('studentName').value = '';
+  ['set1','words'].forEach(k => {
+    const el = document.getElementById(`notes-${k}`);
+    if (el) el.value = '';
+  });
+  init();
+  switchTabDirect('set1');
+  updateProgress();
+}
+
+function switchTabDirect(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+function init() {
+  renderSoundGrid('grid-set1', SET1, 'set1');
+  renderWordList('list-words', GREEN_WORDS, 'words');
+  updateProgress();
+}
+
+init();
+</script>
+
+</body>
+</html>
